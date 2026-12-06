@@ -1,9 +1,10 @@
-const CACHE = 'foodlog-v83';
+const CACHE = 'foodlog-v84';
 const ASSETS = [
   './',
   './index.html',
   './backup.js?v=1',
-  './christmas.js?v=1',
+  './christmas.js?v=2',
+  './christmas-tree.webp',
   './enhancements.js?v=8',
   './themes.css?v=27',
   './meal-illustrations-v1.jpg',

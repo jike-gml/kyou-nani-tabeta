@@ -1,11 +1,21 @@
-/* Christmas-only celebration for three completed meals. No external assets. */
+/* Christmas-only celebration for three completed meals. Local transparent WebP. */
 (function () {
   'use strict';
   const animationId = 'christmas-celebration-style-v1';
   const contextType = window.AudioContext || window.webkitAudioContext;
   let bellContext = null;
   let bellArmed = false;
-  let endTimer = null;
+  let activeCelebration = null;
+  const bellNodes = new Set();
+  let soundGeneration = 0;
+  const treeImage = new Image();
+  treeImage.src = './christmas-tree.webp';
+  function stopBell() {
+    soundGeneration++;
+    bellArmed = false;
+    bellNodes.forEach(function (node) { try { node.stop(); node.disconnect(); } catch (_) {} });
+    bellNodes.clear();
+  }
   const normalCelebration = showMealCelebration;
 
   function isChristmas() {
@@ -39,7 +49,9 @@
   function playBell() {
     if (!bellArmed || !bellContext) return;
     bellArmed = false;
+    const generation = soundGeneration;
     function schedule() {
+      if (generation !== soundGeneration) return;
       try {
         const now = bellContext.currentTime + 0.025;
         // A soft, original three-note chime with decaying bell harmonics.
@@ -57,6 +69,8 @@
             gain.gain.exponentialRampToValueAtTime(0.0001,start + 1.45);
             oscillator.connect(gain);
             gain.connect(bellContext.destination);
+            bellNodes.add(oscillator);
+            oscillator.onended = function () { bellNodes.delete(oscillator); oscillator.disconnect(); gain.disconnect(); };
             oscillator.start(start);
             oscillator.stop(start + 1.48);
           });
@@ -85,6 +99,22 @@
       '.xmas-message strong{display:block;font-size:clamp(1.2rem,5.6vw,2rem);font-weight:850;letter-spacing:.025em;line-height:1.4}',
       '.xmas-message small{display:block;margin-top:7px;color:#ffe6ac;font-size:clamp(.93rem,4.6vw,1.52rem);font-weight:750;letter-spacing:.08em}',
       '.xmas-complete.xmas-exiting{animation:xmas-out .7s ease-in forwards}',
+      '.xmas-complete.xmas-skipped{animation:xmas-out .3s ease-in forwards}',
+      '.xmas-complete.xmas-exiting *{animation-play-state:paused!important}',
+      '.xmas-skip{position:absolute;z-index:10;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));pointer-events:auto;min-height:44px;padding:8px 15px;border:1px solid rgba(255,255,255,.55);border-radius:24px;background:rgba(6,22,30,.62);color:#fff;font:inherit;font-size:.85rem;cursor:pointer}',
+      '.xmas-skip:focus-visible{outline:2px solid #ffe6ac;outline-offset:3px}',
+      '.xmas-exiting .xmas-skip{pointer-events:none}',
+      '.xmas-photo-frame{position:relative;height:100%;aspect-ratio:660/770;max-width:100%;margin:auto}',
+      '.xmas-photo-frame img{display:block;width:100%;height:100%;object-fit:contain}',
+      '.xmas-photo-tree{width:min(84vw,420px,57dvh);height:auto;aspect-ratio:660/770;bottom:17%}',
+      '.xmas-spark{position:absolute;left:var(--px);top:var(--py);width:18px;height:18px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0%,#ffe7a0 16%,rgba(255,196,65,.55) 30%,transparent 70%);animation:xmas-spark 1.35s ease-in-out var(--pd) infinite alternate;mix-blend-mode:screen}',
+      '.xmas-photo-star{position:absolute;left:50%;top:7%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,246,201,.9),rgba(255,191,61,.28) 28%,transparent 70%);mix-blend-mode:screen;animation:xmas-spark 1.4s ease-in-out .9s infinite alternate}',
+      '.xmas-ribbon{position:absolute;inset:0;pointer-events:none;overflow:visible}',
+      '.xmas-ribbon path{stroke-dasharray:18 820;stroke-dashoffset:0;animation:xmas-ribbon-rise 2.1s ease-out .65s both;filter:drop-shadow(0 0 5px #ffcc67)}',
+      '.xmas-gold{position:absolute;left:var(--px);top:var(--py);width:5px;height:5px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 9px 2px #ffbd52;animation:xmas-gold-drift 2.8s ease-in-out var(--pd) infinite both}',
+      '@keyframes xmas-spark{from{opacity:.08}to{opacity:1}}',
+      '@keyframes xmas-ribbon-rise{0%{stroke-dashoffset:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:-780;opacity:0}}',
+      '@keyframes xmas-gold-drift{0%{opacity:0;transform:translate(0,16px)}45%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),-42px)}}',
       '@keyframes xmas-appear{from{opacity:0}to{opacity:1}}',
       '@keyframes xmas-out{to{opacity:0}}',
       '@keyframes xmas-tree-in{from{opacity:0;transform:translate(-50%,24px) scale(.88)}to{opacity:1;transform:translate(-50%,0) scale(1)}}',
@@ -93,8 +123,8 @@
       '@keyframes xmas-twinkle{from{opacity:.5;filter:brightness(.8)}to{opacity:1;filter:brightness(1.38)}}',
       '@keyframes xmas-fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}12%{opacity:.85}85%{opacity:.8}100%{opacity:0;transform:translate3d(var(--drift),118vh,0) rotate(110deg)}}',
       '@keyframes xmas-message-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}',
-      '@media(max-height:620px){.xmas-tree{height:65dvh;bottom:17%}.xmas-message{bottom:3%}}',
-      '@media(prefers-reduced-motion:reduce){.xmas-complete,.xmas-complete::before,.xmas-tree,.xmas-garland,.xmas-top-star,.xmas-light,.xmas-message{animation:none!important}.xmas-flake{display:none}.xmas-complete.xmas-exiting{opacity:0;transition:opacity .7s ease}}'
+      '@media(max-height:620px){.xmas-tree{height:65dvh;bottom:17%}.xmas-photo-tree{height:auto;width:min(80vw,52dvh);bottom:19%}.xmas-message{bottom:3%}}',
+      '@media(prefers-reduced-motion:reduce){.xmas-complete,.xmas-complete::before,.xmas-tree,.xmas-garland,.xmas-top-star,.xmas-light,.xmas-message{animation:none!important}.xmas-flake,.xmas-spark,.xmas-photo-star,.xmas-ribbon,.xmas-gold{display:none}.xmas-complete.xmas-exiting{opacity:0;transition:none}}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -133,8 +163,7 @@
   function showChristmasCelebration() {
     ensureStyle();
     document.querySelector('.celebration-layer')?.remove();
-    document.querySelector('.xmas-complete')?.remove();
-    if (endTimer) clearTimeout(endTimer);
+    if (activeCelebration) activeCelebration.finish(true, true);
     const layer = document.createElement('div');
     layer.className = 'xmas-complete';
     layer.setAttribute('role','status');
@@ -144,11 +173,47 @@
     const tree = document.createElement('div');
     tree.className = 'xmas-tree';
     tree.setAttribute('aria-hidden','true');
-    tree.innerHTML = treeArtwork();
+    tree.innerHTML = treeArtwork(); // SVG remains an offline/error fallback.
+    if (treeImage.complete && treeImage.naturalWidth) {
+      tree.classList.add('xmas-photo-tree');
+      const frame = document.createElement('div');
+      frame.className = 'xmas-photo-frame';
+      const img = treeImage.cloneNode();
+      img.alt = '';
+      frame.appendChild(img);
+      const star = document.createElement('span');
+      star.className = 'xmas-photo-star';
+      frame.appendChild(star);
+      [[44,18],[53,20],[42,33],[57,39],[64,47],[43,47],[39,56],[66,60],[33,72],[53,70],[74,75],[49,84],[29,82],[69,88]].forEach(function(p,i) {
+        const spark = document.createElement('span');
+        spark.className = 'xmas-spark';
+        spark.style.setProperty('--px',p[0]+'%');
+        spark.style.setProperty('--py',p[1]+'%');
+        spark.style.setProperty('--pd',(i%5*.23)+'s');
+        frame.appendChild(spark);
+      });
+      frame.insertAdjacentHTML('beforeend','<svg class="xmas-ribbon" viewBox="0 0 360 420" aria-hidden="true"><path d="M50 365 Q290 380 310 300 Q315 267 78 272 Q45 230 278 205 Q300 170 115 172 Q90 138 232 108 Q250 78 180 28" fill="none" stroke="#ffe39e" stroke-width="3" stroke-linecap="round" pathLength="780"/></svg>');
+      tree.replaceChildren(frame);
+    }
     const message = document.createElement('div');
     message.className = 'xmas-message';
     message.innerHTML = '<strong>今日も3食記録できました</strong><small>Merry Christmas</small>';
-    layer.append(lights,tree);
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'xmas-skip';
+    skip.textContent = 'スキップ »';
+    skip.setAttribute('aria-label','クリスマス演出をスキップ');
+    layer.append(lights,tree,skip);
+    for (let i=0;i<14;i++) {
+      const gold = document.createElement('span');
+      gold.className = 'xmas-gold';
+      gold.setAttribute('aria-hidden','true');
+      gold.style.setProperty('--px',(12+Math.random()*76)+'%');
+      gold.style.setProperty('--py',(20+Math.random()*65)+'%');
+      gold.style.setProperty('--pd',(-Math.random()*2.8)+'s');
+      gold.style.setProperty('--dx',(Math.random()*70-35)+'px');
+      layer.appendChild(gold);
+    }
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       for (let i=0;i<46;i++) {
         const flake = document.createElement('span');
@@ -166,14 +231,32 @@
     layer.appendChild(message);
     document.body.appendChild(layer);
     playBell();
-    endTimer = window.setTimeout(function () {
+    let autoTimer = null, removeTimer = null, ending = false;
+    const session = { finish: function (skipped, immediate) {
+      if (immediate) {
+        clearTimeout(autoTimer); clearTimeout(removeTimer); stopBell();
+        layer.remove(); if (activeCelebration === session) activeCelebration = null;
+        return;
+      }
+      if (ending) return;
+      ending = true;
+      clearTimeout(autoTimer);
+      stopBell();
+      skip.disabled = true;
       layer.classList.add('xmas-exiting');
-      window.setTimeout(function () { layer.remove(); },700);
-      endTimer = null;
-    },4000);
+      if (skipped) layer.classList.add('xmas-skipped');
+      const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : (skipped ? 300 : 700);
+      removeTimer = window.setTimeout(function () {
+        layer.remove();
+        if (activeCelebration === session) activeCelebration = null;
+      },delay);
+    }};
+    activeCelebration = session;
+    skip.addEventListener('click',function (event) { event.preventDefault(); event.stopPropagation(); session.finish(true,false); });
+    autoTimer = window.setTimeout(function () { session.finish(false,false); },5300);
   }
   showMealCelebration = function () {
     if (isChristmas()) showChristmasCelebration();
-    else { bellArmed=false; normalCelebration(); }
+    else { if (activeCelebration) activeCelebration.finish(true,true); bellArmed=false; normalCelebration(); }
   };
 })();
