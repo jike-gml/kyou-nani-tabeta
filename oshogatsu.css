@@ -1,0 +1,140 @@
+
+/* New Year themes. All rules are scoped to avoid changing other skins. */
+html[data-theme="newyear-a"] {
+  --bg:#fff6e7; --surface:#fffcf5; --warm:#f9e7cf; --warm-2:#fff0dc;
+  --blue:#edf1e4; --line:#ddc295; --text:#482b24; --muted:#74574a;
+  --accent:#b52e27; --accent-soft:#fae3d5; --disabled:#eee3d5;
+  --disabled-text:#74645c; --danger:#a72d31; --shadow:0 8px 24px #76452722;
+  --ny-edge:#b38a42; --ny-card:#fffcf5; --ny-hero:#a62220; --ny-light:#d64a32;
+  --ny-ink:#fff7e5; --ny-track:#f2dfc2; --ny-soft:#fbe8d8; --ny-done:#8c2c25;
+  --ny-radius:17px; --ny-shadow:0 4px 0 #e6cfa7;
+}
+html[data-theme="newyear-b"] {
+  --bg:#fce6eb; --surface:#fff9f2; --warm:#f9dce4; --warm-2:#fff2f1;
+  --blue:#e4f0e6; --line:#e7bdc7; --text:#51313a; --muted:#795563;
+  --accent:#a93659; --accent-soft:#f8d3df; --disabled:#f1e3e7;
+  --disabled-text:#775d68; --danger:#a52d48; --shadow:0 8px 24px #8b526323;
+  --ny-edge:#b76a82; --ny-card:#fff9f2; --ny-hero:#a93659; --ny-light:#d66f87;
+  --ny-ink:#fff9f2; --ny-track:#f0d6df; --ny-soft:#fce5ec; --ny-done:#35654c;
+  --ny-radius:27px; --ny-shadow:0 4px 0 #ebcbd5;
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) body {
+  background-color:var(--bg); color:var(--text);
+}
+html[data-theme="newyear-a"] body {
+  background-image:radial-gradient(ellipse at 100% 0%,#e8c78b50,transparent 32%),
+    repeating-linear-gradient(0deg,#a5783810 0 1px,transparent 1px 5px);
+}
+html[data-theme="newyear-b"] body {
+  background-image:radial-gradient(ellipse at 100% 0%,#fff8e9 0%,transparent 45%),
+    radial-gradient(ellipse at 0% 90%,#cce5d277,transparent 38%);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .hero {
+  position:relative; overflow:hidden; isolation:isolate; border:1px solid var(--ny-edge);
+  border-radius:var(--ny-radius); box-shadow:var(--ny-shadow),var(--shadow);
+  background:linear-gradient(120deg,var(--ny-hero),var(--ny-light));
+}
+html[data-theme="newyear-a"] #homeView .hero {
+  background-image:repeating-linear-gradient(135deg,#ffffff0c 0 1px,transparent 1px 13px),
+    linear-gradient(120deg,#8f201f,#b52e27 62%,#d45132);
+}
+html[data-theme="newyear-b"] #homeView .hero {
+  background-image:radial-gradient(circle at 88% 20%,#e18b9c 0%,transparent 36%),
+    linear-gradient(125deg,#96334e,#b94c69);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .hero :is(h1,p,.hero-eyebrow) {
+  position:relative;z-index:1;color:var(--ny-ink);text-shadow:0 1px 3px #46232940;
+}
+html[data-theme="newyear-a"] #homeView .hero h1 {
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.025em;
+}
+html[data-theme="newyear-a"] #homeView .hero::after {
+  content:"❀";position:absolute;right:15px;top:9px;color:#f9d69b;font-size:2.4rem;
+  text-shadow:0 0 10px #f9d69b55;pointer-events:none;
+}
+html[data-theme="newyear-b"] #homeView .hero::after {
+  content:"✿";position:absolute;right:15px;top:9px;color:#ffe1eb;font-size:2.4rem;
+  text-shadow:0 2px 6px #76364855;pointer-events:none;
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .theme-indicator {
+  background:var(--ny-card);color:var(--text);border:1px solid var(--ny-edge);border-radius:20px;
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView :is(.today-kicker,.home-meal-label) {color:var(--text)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .today-line>span {
+  border:1px solid var(--ny-edge);background:var(--ny-card);color:var(--text);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView :is(.daily-progress,.daily-progress.is-complete,.home-meal) {
+  background:var(--ny-card);border:1px solid var(--ny-edge);border-radius:var(--ny-radius);box-shadow:var(--ny-shadow);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .progress-track {background:var(--ny-track)}
+html[data-theme="newyear-a"] #homeView .progress-fill,
+html[data-theme="newyear-a"] #homeView .daily-progress.is-complete .progress-fill {
+  background:linear-gradient(90deg,#b52e27,#d95535,#b38a42);
+}
+html[data-theme="newyear-b"] #homeView .progress-fill,
+html[data-theme="newyear-b"] #homeView .daily-progress.is-complete .progress-fill {
+  background:linear-gradient(90deg,#ba5c79,#a8cdb5,#528564);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .progress-steps span {
+  background:var(--ny-soft);color:var(--muted);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .progress-steps span.is-done {
+  background:var(--ny-track);color:var(--ny-done);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .home-meal:not(:disabled) .home-meal-footer {
+  background:var(--ny-soft);color:var(--text);
+}
+html[data-theme="newyear-b"] #homeView .home-meal:nth-child(even):not(:disabled) .home-meal-footer {background:#e3efdf}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView .home-meal.is-recorded::after {background:var(--ny-done);color:white}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) #homeView :is(.calendar-open,.favorite-home-open,.past-menu-open),
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) :is(.back-button,.icon-button,.secondary-button) {
+  background:var(--ny-card);color:var(--text);border-color:var(--ny-edge);border-radius:var(--ny-radius);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .calendar-fixed {background:var(--bg)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) :is(.calendar-card,.detail-card,.favorite-entry,.past-menu-panel,.detail-modal-panel,.caption-block,.memo-editor textarea) {
+  background:var(--ny-card);border-color:var(--line);color:var(--text);border-radius:var(--ny-radius);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .meal-tabs {background:var(--ny-track)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .meal-tab-all {background:var(--ny-card);color:var(--text)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .meal-tab-all.is-active {border-color:var(--accent);color:var(--accent)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .weekday-row {background:var(--ny-soft);border-color:var(--line)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .weekday-row span {color:var(--text)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .calendar-grid > :is(.day-cell,.day-blank) {
+  background:var(--ny-card);border-color:var(--line);
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .calendar-grid > :is(.day-cell,.day-blank):nth-child(7n+1),
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .weekday-row span:first-child {background:#fce5e6;color:#a02c39}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .calendar-grid > :is(.day-cell,.day-blank):nth-child(7n),
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .weekday-row span:last-child {background:#e4ecf9;color:#28568c}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .calendar-grid > .day-cell:nth-child(7n+1) .day-number {color:#a02c39}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .calendar-grid > .day-cell:nth-child(7n) .day-number {color:#28568c}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .day-cell.is-today .day-number,
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .calendar-grid:not(.is-all) .day-cell.is-today .day-number {
+  background:var(--accent);color:#fff;
+}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .all-meal-row {background:var(--ny-soft);border-color:var(--line)}
+html:is([data-theme="newyear-a"],[data-theme="newyear-b"]) .primary-button {background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Celebration overlay */
+.ny-celebration {
+  position:fixed;inset:0;z-index:3200;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;isolation:isolate;padding:60px 16px max(24px,env(safe-area-inset-bottom));
+  color:#562921;background:radial-gradient(ellipse at 50% 46%,#fffdf5,#f3d6a1);
+  animation:ny-in .4s ease both;
+}
+.ny-celebration.is-b {color:#693449;background:radial-gradient(ellipse at 50% 46%,#fffaf3,#f4d2dd)}
+.ny-celebration.is-leaving {animation:ny-out .35s ease both;pointer-events:none}
+.ny-sheep {position:relative;z-index:1;width:min(78vw,360px,49dvh);aspect-ratio:1;object-fit:contain;display:block}
+.ny-message {position:relative;z-index:1;text-align:center;line-height:1.5;margin-top:12px}
+.ny-message strong {display:block;font-size:clamp(1.45rem,6vw,2.3rem);font-weight:850}
+.ny-message small {display:block;font-size:clamp(.95rem,4vw,1.3rem);font-weight:700}
+.ny-skip {position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+  min-height:44px;padding:8px 16px;border:1px solid #93684c;border-radius:24px;background:#fff9ef;color:#593729;font:inherit;cursor:pointer}
+.ny-skip:focus-visible {outline:3px solid #8c392b;outline-offset:3px}
+.ny-petal {position:absolute;z-index:0;top:-10%;left:var(--x);color:var(--petal);font-size:var(--size);
+  pointer-events:none;animation:ny-fall var(--duration) linear var(--delay) infinite;opacity:0}
+@keyframes ny-in {from{opacity:0}to{opacity:1}}
+@keyframes ny-out {from{opacity:1}to{opacity:0}}
+@keyframes ny-fall {0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.8}85%{opacity:.7}100%{opacity:0;transform:translate(var(--drift),115dvh) rotate(180deg)}}
+@media(max-height:480px){.ny-sheep{width:min(42vw,42dvh,260px)}.ny-message{margin-top:2px}}
+@media(prefers-reduced-motion:reduce){.ny-celebration,.ny-celebration.is-leaving{animation:none}.ny-petal{display:none}}

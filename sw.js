@@ -1,10 +1,14 @@
-const CACHE = 'foodlog-v84';
+const CACHE = 'foodlog-v85';
 const ASSETS = [
   './',
   './index.html',
   './backup.js?v=1',
   './christmas.js?v=2',
   './christmas-tree.webp',
+  './oshogatsu.css?v=1',
+  './oshogatsu.js?v=1',
+  './oshogatsu_A_shukuhana.gif',
+  './oshogatsu_B_mochifua.gif',
   './enhancements.js?v=8',
   './themes.css?v=27',
   './meal-illustrations-v1.jpg',
