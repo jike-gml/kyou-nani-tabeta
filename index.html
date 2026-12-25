@@ -13,7 +13,8 @@
   <link rel="icon" href="./icon-192.png?v=2" />
   <link rel="apple-touch-icon" href="./icon-192.png?v=2" />
   <link rel="stylesheet" href="./themes.css?v=27" />
-  <script>try{const t=localStorage.getItem("foodlog-design-theme-v1");document.documentElement.dataset.theme=["classic","pop","cool","green","blue","christmas","winter"].includes(t)?t:"classic"}catch(_){document.documentElement.dataset.theme="classic"}</script>
+  <link rel="stylesheet" href="./oshogatsu.css?v=1" />
+  <script>try{const t=localStorage.getItem("foodlog-design-theme-v1");document.documentElement.dataset.theme=["classic","pop","cool","green","blue","christmas","winter","newyear-a","newyear-b"].includes(t)?t:"classic"}catch(_){document.documentElement.dataset.theme="classic"}</script>
   <style>
     :root {
       --bg:#fffdf8;
@@ -507,6 +508,8 @@
             <button type="button" class="appearance-option appearance-theme-option" data-choose-theme="blue" style="--swatch-a:#1749ba;--swatch-b:#dceaff"><span class="appearance-swatch" aria-hidden="true"></span>ブルー</button>
             <button type="button" class="appearance-option appearance-theme-option" data-choose-theme="christmas" style="--swatch-a:#102d25;--swatch-b:#e5c579"><span class="appearance-swatch" aria-hidden="true"></span>クリスマス</button>
             <button type="button" class="appearance-option appearance-theme-option" data-choose-theme="winter" style="--swatch-a:#184d74;--swatch-b:#bdefff"><span class="appearance-swatch" aria-hidden="true"></span>冬</button>
+            <button type="button" class="appearance-option appearance-theme-option" data-choose-theme="newyear-a" style="--swatch-a:#b52e27;--swatch-b:#fff6e7"><span class="appearance-swatch" aria-hidden="true"></span>お正月・祝はな</button>
+            <button type="button" class="appearance-option appearance-theme-option" data-choose-theme="newyear-b" style="--swatch-a:#fce6eb;--swatch-b:#a8cdb5"><span class="appearance-swatch" aria-hidden="true"></span>お正月・もちふわ</button>
           </div>
         </div>
         <div class="appearance-menu-group" role="group" aria-label="食事ボタンの画像">
@@ -583,7 +586,7 @@
 const APP={dbName:'foodlog-db',dbVersion:1,storeName:'records',fullWidth:960,fullHeight:720,fullQuality:.68,thumbWidth:240,thumbHeight:180,thumbQuality:.58,mealNames:{breakfast:'朝食',lunch:'昼食',dinner:'夕食',snack:'間食'},shortMealNames:{breakfast:'朝',lunch:'昼',dinner:'夜',snack:'間'},mealMarks:{breakfast:'朝',lunch:'昼',dinner:'夕',snack:'間'},mealIcons:{breakfast:'☀️',lunch:'🍱',dinner:'🥘',snack:'🍪'}};
 const state={db:null,meal:'breakfast',detailMeal:null,calendarMode:'all',today:startOfDay(new Date()),viewedMonth:startOfMonth(new Date()),selectedDate:toDateKey(new Date()),records:new Map(),calendarObjectUrls:new Set(),detailObjectUrl:null,midnightTimer:null,pending:null,captureContext:null,currentView:'home',detailTouchStartX:null,detailTouchStartY:null,homeTouchStart:null,homeSwipeSuppressUntil:0,calendarTouchStart:null,calendarSwipeSuppressUntil:0,favoritesMode:false};
 const els={};
-const DESIGN_THEMES=[{id:'classic',label:'現行'},{id:'pop',label:'カラフルPOP'},{id:'cool',label:'クール'},{id:'green',label:'グリーン'},{id:'blue',label:'ブルー'},{id:'christmas',label:'クリスマス'},{id:'winter',label:'冬'}];
+const DESIGN_THEMES=[{id:'classic',label:'現行'},{id:'pop',label:'カラフルPOP'},{id:'cool',label:'クール'},{id:'green',label:'グリーン'},{id:'blue',label:'ブルー'},{id:'christmas',label:'クリスマス'},{id:'winter',label:'冬'},{id:'newyear-a',label:'お正月・祝はな'},{id:'newyear-b',label:'お正月・もちふわ'}];
 const DESIGN_THEME_KEY='foodlog-design-theme-v1';
 const ART_STYLES=[{id:'original',label:'現行イラスト'},{id:'flat',label:'シンプルフラット'},{id:'pict',label:'カラーピクト'}];
 const ART_STYLE_KEY='foodlog-meal-art-style-v1';
@@ -842,7 +845,7 @@ async function savePendingPhoto(){if(!state.pending||!state.captureContext)retur
     }
     showView('detail');
   }
-  state.captureContext=null;if(beforeCount===2&&afterCount===3)showMealCelebration()}
+  state.captureContext=null;if(beforeCount===2&&afterCount===3)showMealCelebration(ctx.date)}
 async function deleteSelectedRecord(){const meal=state.detailMeal||state.meal,key=recordKey(state.selectedDate,meal),record=state.records.get(key);if(!record)return;if(!window.confirm(`${formatDate(state.selectedDate)}・${APP.mealNames[meal]}の写真を削除しますか？`))return;await deleteRecord(key);await refreshRecords();renderHome();requestCloseDetailModal()}
 async function loadImage(file){if('createImageBitmap'in window){try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){return createImageBitmap(file)}}const url=URL.createObjectURL(file);try{const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=url});return image}finally{URL.revokeObjectURL(url)}}
 function renderImageBlob(source,width,height,quality){return new Promise((resolve,reject)=>{const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);const sw=source.width||source.naturalWidth,sh=source.height||source.naturalHeight,targetRatio=width/height,sourceRatio=sw/sh;let sx=0,sy=0,cropW=sw,cropH=sh;if(sourceRatio>targetRatio){cropW=sh*targetRatio;sx=(sw-cropW)/2}else if(sourceRatio<targetRatio){cropH=sw/targetRatio;sy=(sh-cropH)/2}ctx.drawImage(source,sx,sy,cropW,cropH,0,0,width,height);canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image conversion failed')),'image/webp',quality)})}
@@ -856,5 +859,6 @@ function cleanupCalendarObjectUrls(){for(const url of state.calendarObjectUrls)U
 <script src="./backup.js?v=1"></script>
 <script src="./enhancements.js?v=8"></script>
 <script src="./christmas.js?v=2"></script>
+<script src="./oshogatsu.js?v=1"></script>
 </body>
 </html>
