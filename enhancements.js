@@ -1,7 +1,7 @@
 /* Enhancements: six-month text retention, history selection and portable backups. */
 'use strict';
-const FOODLOG_VERSION='1.0.1';
-const FOODLOG_RELEASE_DATE='2026.11.22';
+const FOODLOG_VERSION='1.1.0';
+const FOODLOG_RELEASE_DATE='2026.12.25';
 let foodlogPastMode='10',foodlogPastMonth='',foodlogPendingImport=null;
 const foodlogMeals=['breakfast','lunch','dinner','snack'];
 const foodlogById=id=>document.getElementById(id);
@@ -435,7 +435,7 @@ function wireFoodlogUpgrade(){
     '<button id="cancelImport" type="button" class="secondary-button">キャンセル</button>',
     '</div><p id="settingsStatus" class="status" role="status" aria-live="polite"></p>',
     '</section>',
-    '<p class="app-version" aria-label="アプリのバージョン">Version 1.0.15 ｜ 更新日：2026.11.23</p>'
+    '<p class="app-version" aria-label="アプリのバージョン">Version '+FOODLOG_VERSION+' ｜ 更新日：'+FOODLOG_RELEASE_DATE+'</p>'
   ].join('');
   foodlogById('homeStatus').after(settings);
   const css=document.createElement('style');
